@@ -66,14 +66,14 @@ pub struct PieChartProps {
 // ============================================================================
 
 #[derive(Clone, Debug, PartialEq)]
-struct SlicePos {
-    start_angle: f64,
-    end_angle: f64,
-    radius: f64,
-    center_x: f64,
-    center_y: f64,
-    name: String,
-    value: i32,
+pub struct SlicePos {
+    pub start_angle: f64,
+    pub end_angle: f64,
+    pub radius: f64,
+    pub center_x: f64,
+    pub center_y: f64,
+    pub name: String,
+    pub value: i32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
