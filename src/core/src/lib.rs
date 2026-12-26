@@ -42,6 +42,7 @@
 //! ```
 
 pub mod charts;
+pub mod utils;
 
 #[cfg(feature = "BarChart")]
 /// Renders a bar chart.
