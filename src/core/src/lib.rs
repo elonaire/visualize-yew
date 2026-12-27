@@ -18,27 +18,33 @@
 //! ## Example
 //!
 //! ```rust
-//! use visualize_yew::pie_chart::{DataPoint as PieChartData, PieChart};
+//! # #[cfg(feature = "PieChart")]
+//! # {
+//! use yew::prelude::*;
+//! use visualize_yew::pie_chart::{DataPoint as PieChartData, PieChart, PieChartConfig};
 //!
 //! #[function_component]
 //! fn Home() -> Html {
-//!     let mut pie_chart_config = PieChartConfig::default();
-//!     pie_chart_config.show_legend = true;
+//!     let pie_chart_config = PieChartConfig {
+//!         show_legend: true,
+//!         ..Default::default()
+//!     };
 //!
 //!     let pie_data = vec![
-//!         PieChartData::new("A", 10, ""),
-//!         PieChartData::new("B", 20, ""),
-//!         PieChartData::new("C", 30, ""),
-//!         PieChartData::new("D", 40, ""),
+//!         PieChartData::new("A", 10, "#4f46e5"),
+//!         PieChartData::new("B", 20, "#0891b2"),
+//!         PieChartData::new("C", 30, "#16a34a"),
+//!         PieChartData::new("D", 40, "#d97706"),
 //!     ];
 //!
 //!     html! {
 //!         // Chart will take the full width of the parent container
 //!         <div>
-//!             <PieChart data={pie_chart_data} config={pie_chart_config} />
+//!             <PieChart data={pie_data} config={pie_chart_config} />
 //!         </div>
 //!     }
 //! }
+//! # }
 //! ```
 
 pub mod charts;
