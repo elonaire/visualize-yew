@@ -6,30 +6,25 @@ This is a simple crate to help you visualize your data in the browser using Yew.
 
 **Note**: This crate is **NOW** available for use, all charts are customizable to your liking.
 
+## Current Features
+- [x] PieChart
+- [x] LineChart
+- [x] BarChart
+- [x] DoughnutChart
+
+## Live Examples
+[Live Example](https://rust-yew.github.io/visualize-yew/)
+
 **New/Upcoming Features:**
 - [x] Area Chart
-- [ ] Customizable tooltip for all charts
+- [x] Customizable tooltip for all charts
 - [ ] Toggleable legend for all charts
 - [ ] Polar Area Chart
 - [ ] Radar Chart
 - [ ] Scatter Chart
+- [ ] Gauge Chart
 
-This crate is built using the [Yew](https://yew.rs/docs/0.20/getting-started/introduction) framework and uses HTML5 canvas to render the charts.
-
-## Features
-- [x] PieChart
-
-    <img src="https://imagedelivery.net/fa3SWf5GIAHiTnHQyqU8IQ/2fd337b3-4c77-45b8-8195-0ac85496e700/public" width="200">
-- [x] LineChart
-
-    <img src="https://imagedelivery.net/fa3SWf5GIAHiTnHQyqU8IQ/509533f0-8ab1-4333-2b22-408c2b8d1e00/public" width="400">
-    <img src="https://imagedelivery.net/fa3SWf5GIAHiTnHQyqU8IQ/5889af55-9f55-4687-5d66-20a291597a00/public" width="400">
-- [x] BarChart
-
-    <img src="https://imagedelivery.net/fa3SWf5GIAHiTnHQyqU8IQ/ff0d07c0-681e-43a8-349c-571c1d389b00/public" width="400">
-- [x] DoughnutChart
-
-    <img src="https://imagedelivery.net/fa3SWf5GIAHiTnHQyqU8IQ/f30b8b58-668c-45ce-3923-5e9840abe400/public" width="200">
+This crate is built using the [Yew](https://yew.rs/docs/getting-started/introduction) framework and uses HTML5 canvas to render the charts.
 
 ## Usage
 Add the following to your `Cargo.toml`:
@@ -40,7 +35,8 @@ visualize-yew = { version = "0.2x.x", features = ["PieChart"] }
 
 ## Example
 ```rust
-use visualize_yew::pie_chart::{DataPoint as PieChartData, PieChart};
+use yew::prelude::*;
+use visualize_yew::pie_chart::{DataPoint as PieChartData, PieChart, PieChartConfig};
 
 #[function_component]
 fn Home() -> Html {

@@ -1,13 +1,15 @@
 [package]
 name = "visualize-yew"
-version = "0.21.4"
+version = "0.21.5"
 edition = "2024"
 description = "A simple data visualization library for Yew"
 license = "MIT OR Apache-2.0"
 license-file = "../../LICENSE-APACHE"
 readme = "../../README.md"
 authors = ["Elon Aseneka <[elon@techietenka.com]>"]
-repository = "https://github.com/elonaire/visualize-yew"
+repository = "https://github.com/rust-yew/visualize-yew"
+homepage = "https://rust-yew.github.io/visualize-yew/"
+documentation = "https://docs.rs/visualize-yew"
 keywords = ["yew", "charts", "wasm", "visualization", "data"]
 categories = ["web-programming", "visualization"]
 
