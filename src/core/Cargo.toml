@@ -1,0 +1,34 @@
+[package]
+name = "visualize-yew"
+version = "0.21.4"
+edition = "2024"
+description = "A simple data visualization library for Yew"
+license = "MIT OR Apache-2.0"
+license-file = "../../LICENSE-APACHE"
+readme = "../../README.md"
+authors = ["Elon Aseneka <[elon@techietenka.com]>"]
+repository = "https://github.com/elonaire/visualize-yew"
+keywords = ["yew", "charts", "wasm", "visualization", "data"]
+categories = ["web-programming", "visualization"]
+
+[features]
+default = ["BarChart", "DoughnutChart", "PieChart", "LineCurveChart"]
+BarChart = []
+PieChart = []
+LineCurveChart = []
+DoughnutChart = []
+
+
+[dependencies]
+yew = { workspace = true }
+web-sys = { workspace = true }
+gloo = { workspace = true }
+rand = { workspace = true }
+js-sys = { workspace = true }
+wasm-bindgen = { workspace = true }
+
+[dev-dependencies]
+wasm-bindgen-test = { workspace = true }
+
+[package.metadata.docs.rs]
+no-deps = true
