@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Visualize Yew</title>
     <link rel="stylesheet" href="/visualize-yew/dashboard-8dce2b603458275c.css" integrity="sha384-0A+gsgVDLHgTxJzB0VJHsaHlIvkqhcDn7R1ExdUKCNoGaJfi37K6/hMT+e5lAIdG"/>
-<link rel="modulepreload" href="/visualize-yew/visualize-yew-1f7ae67a4507ca94.js" crossorigin="anonymous" integrity="sha384-yLWZthDpVoCljna7WQYi23LtBDrHdIfSXKqH0pcKE6ae5LWm3DvO4M21BHIdFMja"><link rel="preload" href="/visualize-yew/visualize-yew-558e858486eae525_bg.wasm" crossorigin="anonymous" integrity="sha384-cxoM1267tfFMbicsHzJ5mMIrCAymdt047wQgn99KYxMdkZrPnS7gFTNqr+U5Tb96" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="/visualize-yew/visualize-yew-1f7ae67a4507ca94.js" crossorigin="anonymous" integrity="sha384-yLWZthDpVoCljna7WQYi23LtBDrHdIfSXKqH0pcKE6ae5LWm3DvO4M21BHIdFMja"><link rel="preload" href="/visualize-yew/visualize-yew-39189d6982c371e6_bg.wasm" crossorigin="anonymous" integrity="sha384-3dtoBoUc6g1wfluAeDQacxHr6f4nM4KVtDxvNERz4RYD2hzezGZSEV/be7S3wZag" as="fetch" type="application/wasm"></head>
 
 <body>
 <script type="module">
@@ -17,7 +17,7 @@ window.wasmBindings = bindings;
 let wasm;
 try {
 
-    wasm = await init({ module_or_path: '/visualize-yew/visualize-yew-558e858486eae525_bg.wasm' });
+    wasm = await init({ module_or_path: '/visualize-yew/visualize-yew-39189d6982c371e6_bg.wasm' });
 } catch (error) {
     dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
     throw error;
