@@ -697,7 +697,7 @@ mod tests {
             .collect()
     }
 
-    // ---------- compute_multiline_layout ----------
+    // compute_multiline_layout
 
     #[wasm_bindgen_test]
     fn layout_returns_none_on_empty_data() {
@@ -766,7 +766,7 @@ mod tests {
         assert!(top.value > bottom.value);
     }
 
-    // ---------- find_hovered_points ----------
+    // find_hovered_points
 
     fn three_point_layout() -> Vec<PointPos> {
         vec![
@@ -834,7 +834,7 @@ mod tests {
         assert!(find_hovered_points(&[], 0.0, 40.0, 0.5).is_none());
     }
 
-    // ---------- tooltip_left ----------
+    // tooltip_left
 
     #[wasm_bindgen_test]
     fn tooltip_left_does_not_flip_when_it_fits() {
@@ -851,7 +851,7 @@ mod tests {
         assert!((tooltip_left(10.0, 600.0, 500.0, 12.0)).abs() < 1e-9);
     }
 
-    // ---------- config defaults ----------
+    // config defaults
 
     #[wasm_bindgen_test]
     fn config_default_matches_leptos_defaults() {
@@ -869,7 +869,7 @@ mod tests {
         assert!(c.y_axis_title.is_empty());
     }
 
-    // ---------- smoke tests ----------
+    // smoke tests
 
     #[wasm_bindgen_test]
     fn draw_returns_positions_for_hover() {

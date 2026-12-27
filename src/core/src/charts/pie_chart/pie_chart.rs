@@ -297,7 +297,7 @@ pub fn PieChart(props: &PieChartProps) -> Html {
         );
     }
 
-    // Hover: hit-test → tooltip.
+    // Hover: hit-test -> tooltip.
     let onmousemove = {
         let canvas_ref = canvas_ref.clone();
         let tooltip_ref = tooltip_ref.clone();
@@ -419,7 +419,7 @@ mod tests {
         }
     }
 
-    // ---------- compute_pie_layout ----------
+    // compute_pie_layout
 
     #[wasm_bindgen_test]
     fn layout_empty_data_returns_none() {
@@ -436,12 +436,12 @@ mod tests {
 
     #[wasm_bindgen_test]
     fn layout_tiny_canvas_returns_none() {
-        // radius = min(w,h)/2 - 5 → 4/2 - 5 = -3 → None
+        // radius = min(w,h)/2 - 5 -> 4/2 - 5 = -3 -> None
         let data = vec![DataPoint::new("A", 10, "#f00")];
         assert!(compute_pie_layout(4.0, 4.0, &data).is_none());
-        // Exactly at the edge: 10/2 - 5 = 0 → None
+        // Exactly at the edge: 10/2 - 5 = 0 -> None
         assert!(compute_pie_layout(10.0, 10.0, &data).is_none());
-        // Just above: 12/2 - 5 = 1 → Some
+        // Just above: 12/2 - 5 = 1 -> Some
         assert!(compute_pie_layout(12.0, 12.0, &data).is_some());
     }
 
@@ -493,15 +493,15 @@ mod tests {
     #[wasm_bindgen_test]
     fn layout_radius_is_half_of_min_dimension_less_five() {
         let data = vec![DataPoint::new("A", 10, "#f00")];
-        // width < height → radius from width
+        // width < height -> radius from width
         let l1 = compute_pie_layout(300.0, 500.0, &data).unwrap();
         assert!((l1.radius - (150.0 - 5.0)).abs() < 1e-9);
-        // height < width → radius from height
+        // height < width -> radius from height
         let l2 = compute_pie_layout(500.0, 300.0, &data).unwrap();
         assert!((l2.radius - (150.0 - 5.0)).abs() < 1e-9);
     }
 
-    // ---------- normalize_angle ----------
+    // normalize_angle
 
     #[wasm_bindgen_test]
     fn normalize_angle_wraps_negative_into_positive() {
@@ -515,14 +515,14 @@ mod tests {
         assert!((normalize_angle(PI, 0.0) - PI).abs() < 1e-9);
     }
 
-    // ---------- find_slice_at ----------
+    // find_slice_at
 
     fn quadrant_pie() -> Vec<SlicePos> {
         let data = vec![
-            DataPoint::new("A", 25, "#f00"), // 0 → π/2  (3→6 o'clock)
-            DataPoint::new("B", 25, "#0f0"), // π/2 → π  (6→9)
-            DataPoint::new("C", 25, "#00f"), // π → 3π/2 (9→12)
-            DataPoint::new("D", 25, "#ff0"), // 3π/2 → 2π (12→3)
+            DataPoint::new("A", 25, "#f00"), // 0 -> π/2  (3->6 o'clock)
+            DataPoint::new("B", 25, "#0f0"), // π/2 -> π  (6->9)
+            DataPoint::new("C", 25, "#00f"), // π -> 3π/2 (9->12)
+            DataPoint::new("D", 25, "#ff0"), // 3π/2 -> 2π (12->3)
         ];
         compute_pie_layout(800.0, 800.0, &data).unwrap().slices
     }
@@ -534,7 +534,7 @@ mod tests {
         let cy = slices[0].center_y;
         let r = slices[0].radius / 2.0;
 
-        // 4:30 → angle π/4 → slice A (0 → π/2)
+        // 4:30 -> angle π/4 -> slice A (0 -> π/2)
         let x = cx + r * (PI / 4.0).cos();
         let y = cy + r * (PI / 4.0).sin();
         assert_eq!(
@@ -542,7 +542,7 @@ mod tests {
             Some("A")
         );
 
-        // 7:30 → angle 3π/4 → slice B (π/2 → π)
+        // 7:30 -> angle 3π/4 -> slice B (π/2 -> π)
         let x = cx + r * (3.0 * PI / 4.0).cos();
         let y = cy + r * (3.0 * PI / 4.0).sin();
         assert_eq!(
@@ -550,7 +550,7 @@ mod tests {
             Some("B")
         );
 
-        // 10:30 → angle -3π/4 → wraps to 5π/4 → slice C (π → 3π/2)
+        // 10:30 -> angle -3π/4 -> wraps to 5π/4 -> slice C (π -> 3π/2)
         let x = cx + r * (-3.0 * PI / 4.0).cos();
         let y = cy + r * (-3.0 * PI / 4.0).sin();
         assert_eq!(
@@ -558,7 +558,7 @@ mod tests {
             Some("C")
         );
 
-        // 1:30 → angle -π/4 → wraps to 7π/4 → slice D (3π/2 → 2π)
+        // 1:30 -> angle -π/4 -> wraps to 7π/4 -> slice D (3π/2 -> 2π)
         let x = cx + r * (-PI / 4.0).cos();
         let y = cy + r * (-PI / 4.0).sin();
         assert_eq!(
@@ -583,7 +583,7 @@ mod tests {
         assert!(find_slice_at(&[], 100.0, 100.0).is_none());
     }
 
-    // ---------- tooltip_left ----------
+    // tooltip_left
 
     #[wasm_bindgen_test]
     fn tooltip_left_does_not_flip_when_it_fits() {
@@ -600,7 +600,7 @@ mod tests {
         assert!((tooltip_left(10.0, 600.0, 500.0, 10.0)).abs() < 1e-9);
     }
 
-    // ---------- config defaults ----------
+    // config defaults
 
     #[wasm_bindgen_test]
     fn config_default_matches_leptos() {
@@ -612,7 +612,7 @@ mod tests {
         );
     }
 
-    // ---------- smoke tests ----------
+    // smoke tests
 
     #[wasm_bindgen_test]
     fn draw_returns_slices_for_hover() {
@@ -657,7 +657,7 @@ mod tests {
             return;
         };
         let props = sample_props();
-        // radius <= 0 → clean early-return path, no IndexSizeError
+        // radius <= 0 -> clean early-return path, no IndexSizeError
         let _ = draw_pie_chart(&context, 4.0, 4.0, &props);
     }
 }
