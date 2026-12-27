@@ -73,3 +73,27 @@ pub use charts::line_chart::line_chart;
 ///
 /// Enable this via the `DoughnutChart` feature in Cargo.toml.
 pub use charts::doughnut_chart::doughnut_chart;
+
+#[cfg(feature = "GaugeChart")]
+/// Renders a gauge chart.
+///
+/// Enable this via the `GaugeChart` feature in Cargo.toml.
+pub use charts::gauge_chart::gauge_chart;
+
+#[cfg(feature = "PolarAreaChart")]
+/// Renders a polar area chart.
+///
+/// Enable this via the `PolarAreaChart` feature in Cargo.toml.
+pub use charts::polar_area_chart::polar_area_chart;
+
+#[cfg(feature = "RadarChart")]
+/// Renders a radar chart.
+///
+/// Enable this via the `RadarChart` feature in Cargo.toml.
+pub use charts::radar_chart::radar_chart;
+
+#[cfg(feature = "CandlestickChart")]
+/// Renders a candlestick chart.
+///
+/// Enable this via the `CandlestickChart` feature in Cargo.toml.
+pub use charts::candlestick_chart::candlestick_chart;

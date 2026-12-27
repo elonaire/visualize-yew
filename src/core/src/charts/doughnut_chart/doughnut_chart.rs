@@ -329,7 +329,7 @@ pub fn DoughnutChart(props: &DoughnutChartProps) -> Html {
         });
     }
 
-    // Hover: mousemove → hit-test → tooltip.
+    // Hover: mousemove -> hit-test -> tooltip.
     let onmousemove = {
         let canvas_ref = canvas_ref.clone();
         let tooltip_ref = tooltip_ref.clone();
@@ -441,7 +441,7 @@ mod tests {
             .ok()
     }
 
-    // ---------- compute_doughnut_layout ----------
+    // compute_doughnut_layout
 
     #[wasm_bindgen_test]
     fn layout_empty_data_returns_none() {
@@ -468,13 +468,13 @@ mod tests {
     #[wasm_bindgen_test]
     fn layout_radius_fills_smaller_dimension() {
         let data = vec![("A".into(), 10, "#f00".into())];
-        // Wider than tall → driven by height
+        // Wider than tall -> driven by height
         let l1 = compute_doughnut_layout(500.0, 300.0, &data).unwrap();
         assert!((l1.outer_radius - 150.0).abs() < 1e-9);
-        // Taller than wide → driven by width
+        // Taller than wide -> driven by width
         let l2 = compute_doughnut_layout(300.0, 500.0, &data).unwrap();
         assert!((l2.outer_radius - 150.0).abs() < 1e-9);
-        // Square → half the side
+        // Square -> half the side
         let l3 = compute_doughnut_layout(400.0, 400.0, &data).unwrap();
         assert!((l3.outer_radius - 200.0).abs() < 1e-9);
     }
@@ -539,10 +539,10 @@ mod tests {
         assert!(b_sweep < 1e-9);
     }
 
-    // ---------- find_slice_at ----------
+    // find_slice_at
 
     /// Four equal quadrants starting at 12 o'clock:
-    /// A = 12→3, B = 3→6, C = 6→9, D = 9→12.
+    /// A = 12->3, B = 3->6, C = 6->9, D = 9->12.
     fn quadrant_layout() -> DoughnutLayout {
         let data = vec![
             ("A".into(), 25, "#f00".into()),
@@ -562,7 +562,7 @@ mod tests {
     #[wasm_bindgen_test]
     fn find_slice_returns_none_in_hole() {
         let layout = quadrant_layout();
-        // 40px below center → inside inner_radius (125)
+        // 40px below center -> inside inner_radius (125)
         assert!(find_slice_at(&layout, 250.0, 290.0).is_none());
     }
 
@@ -579,7 +579,7 @@ mod tests {
         let cx = layout.center_x;
         let cy = layout.center_y;
 
-        // 1 o'clock (-30° from +x): angle -π/6 → slice A
+        // 1 o'clock (-30° from +x): angle -π/6 -> slice A
         let x = cx + r * (-PI / 6.0).cos();
         let y = cy + r * (-PI / 6.0).sin();
         assert_eq!(
@@ -587,7 +587,7 @@ mod tests {
             Some("A")
         );
 
-        // 5 o'clock (+60° from +x): angle π/3 → slice B
+        // 5 o'clock (+60° from +x): angle π/3 -> slice B
         let x = cx + r * (PI / 3.0).cos();
         let y = cy + r * (PI / 3.0).sin();
         assert_eq!(
@@ -595,7 +595,7 @@ mod tests {
             Some("B")
         );
 
-        // 7 o'clock (+120° from +x): angle 2π/3 → slice C
+        // 7 o'clock (+120° from +x): angle 2π/3 -> slice C
         let x = cx + r * (2.0 * PI / 3.0).cos();
         let y = cy + r * (2.0 * PI / 3.0).sin();
         assert_eq!(
@@ -603,7 +603,7 @@ mod tests {
             Some("C")
         );
 
-        // 11 o'clock (-150° from +x): atan2 gives -5π/6, wraps to 7π/6 → slice D
+        // 11 o'clock (-150° from +x): atan2 gives -5π/6, wraps to 7π/6 -> slice D
         let x = cx + r * (-5.0 * PI / 6.0).cos();
         let y = cy + r * (-5.0 * PI / 6.0).sin();
         assert_eq!(
@@ -625,7 +625,7 @@ mod tests {
         );
     }
 
-    // ---------- tooltip_left ----------
+    // tooltip_left
 
     #[wasm_bindgen_test]
     fn tooltip_left_does_not_flip_when_it_fits() {
@@ -642,7 +642,7 @@ mod tests {
         assert!((tooltip_left(10.0, 600.0, 500.0, 10.0)).abs() < 1e-9);
     }
 
-    // ---------- config defaults ----------
+    // config defaults
 
     #[wasm_bindgen_test]
     fn config_default_enables_legend() {
@@ -653,7 +653,7 @@ mod tests {
         );
     }
 
-    // ---------- smoke tests ----------
+    // smoke tests
 
     #[wasm_bindgen_test]
     fn draw_returns_layout_for_hover() {

@@ -1,7 +1,7 @@
 use js_sys::Function;
-use wasm_bindgen::{closure::Closure, JsCast};
+use wasm_bindgen::{JsCast, closure::Closure};
 use web_sys::{
-    window, CanvasRenderingContext2d, HtmlCanvasElement, HtmlElement, MouseEvent, ResizeObserver,
+    CanvasRenderingContext2d, HtmlCanvasElement, HtmlElement, MouseEvent, ResizeObserver, window,
 };
 use yew::prelude::*;
 
@@ -193,7 +193,7 @@ fn draw_bar_chart(
 
     context.clear_rect(0.0, 0.0, width, height);
 
-    // --- grid + y-axis labels ---
+    // grid + y-axis labels
     context.set_stroke_style_str(&config.grid_color);
     context.set_line_width(1.0);
     context.set_fill_style_str(&config.axis_color);
@@ -213,13 +213,13 @@ fn draw_bar_chart(
         );
     }
 
-    // --- bars ---
+    // bars
     context.set_fill_style_str(&config.bar_color);
     for bar in &layout.bar_rects {
         context.fill_rect(bar.x, bar.y, bar.width, bar.height);
     }
 
-    // --- x-axis labels (rotated −45°) ---
+    // x-axis labels (rotated −45°)
     context.set_fill_style_str(&config.axis_color);
     context.set_text_align("right");
     context.set_text_baseline("middle");
@@ -346,7 +346,7 @@ pub fn BarChart(props: &BarChartProps) -> Html {
         );
     }
 
-    // Hover: mousemove → hit-test against `bar_rects` → show tooltip.
+    // Hover: mousemove -> hit-test against `bar_rects` -> show tooltip.
     let onmousemove = {
         let canvas_ref = canvas_ref.clone();
         let tooltip_ref = tooltip_ref.clone();
@@ -436,7 +436,7 @@ mod tests {
             .ok()
     }
 
-    // ---------- compute_layout ----------
+    // compute_layout
 
     #[wasm_bindgen_test]
     fn layout_empty_data_returns_none() {
@@ -488,13 +488,13 @@ mod tests {
     fn layout_x_labels_are_centered_under_slots() {
         let data = vec![DataPoint::new("A", 10), DataPoint::new("B", 20)];
         let layout = compute_layout(500.0, 400.0, &data).unwrap();
-        // Two slots → each slot is (500 - left_padding)/2 wide
+        // Two slots -> each slot is (500 - left_padding)/2 wide
         let slot_center_delta = layout.x_labels[1].x - layout.x_labels[0].x;
         let expected_slot = (500.0 - layout.left_padding) / 2.0;
         assert!((slot_center_delta - expected_slot).abs() < 1e-6);
     }
 
-    // ---------- find_bar_at ----------
+    // find_bar_at
 
     #[wasm_bindgen_test]
     fn find_bar_hits_inside_and_misses_outside() {
@@ -529,27 +529,27 @@ mod tests {
         assert!(find_bar_at(&[], 20.0, 30.0).is_none());
     }
 
-    // ---------- tooltip_left ----------
+    // tooltip_left
 
     #[wasm_bindgen_test]
     fn tooltip_left_does_not_flip_when_it_fits() {
-        // 50 + 10 + 80 = 140 ≤ 500 → no flip
+        // 50 + 10 + 80 = 140 ≤ 500 -> no flip
         assert!((tooltip_left(50.0, 80.0, 500.0, 10.0) - 60.0).abs() < 1e-9);
     }
 
     #[wasm_bindgen_test]
     fn tooltip_left_flips_when_overflowing() {
-        // 450 + 10 + 80 = 540 > 500 → flip: 450 - 10 - 80 = 360
+        // 450 + 10 + 80 = 540 > 500 -> flip: 450 - 10 - 80 = 360
         assert!((tooltip_left(450.0, 80.0, 500.0, 10.0) - 360.0).abs() < 1e-9);
     }
 
     #[wasm_bindgen_test]
     fn tooltip_left_clamps_to_zero_when_very_wide() {
-        // 10 + 10 + 600 = 620 > 500 → flip: 10 - 10 - 600 = -600 → clamp to 0
+        // 10 + 10 + 600 = 620 > 500 -> flip: 10 - 10 - 600 = -600 -> clamp to 0
         assert!((tooltip_left(10.0, 600.0, 500.0, 10.0)).abs() < 1e-9);
     }
 
-    // ---------- config defaults ----------
+    // config defaults
 
     #[wasm_bindgen_test]
     fn config_default_has_visible_bar_color() {
@@ -562,7 +562,7 @@ mod tests {
         assert!(!cfg.axis_color.is_empty());
     }
 
-    // ---------- smoke tests ----------
+    // smoke tests
 
     #[wasm_bindgen_test]
     fn draw_returns_bar_rects_for_hover() {

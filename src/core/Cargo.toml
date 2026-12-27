@@ -1,6 +1,6 @@
 [package]
 name = "visualize-yew"
-version = "0.23.0"
+version = "0.23.1"
 edition = "2024"
 description = "A simple data visualization library for Yew"
 license = "MIT OR Apache-2.0"
@@ -14,11 +14,24 @@ keywords = ["yew", "charts", "wasm", "visualization", "data"]
 categories = ["web-programming", "visualization"]
 
 [features]
-default = ["BarChart", "DoughnutChart", "PieChart", "LineCurveChart"]
+default = [
+    "BarChart",
+    "DoughnutChart",
+    "PieChart",
+    "LineCurveChart",
+    "GaugeChart",
+    "PolarAreaChart",
+    "RadarChart",
+    "CandlestickChart",
+]
 BarChart = []
 PieChart = []
 LineCurveChart = []
 DoughnutChart = []
+GaugeChart = []
+PolarAreaChart = []
+RadarChart = []
+CandlestickChart = []
 
 
 [dependencies]
