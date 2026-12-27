@@ -3,7 +3,7 @@ resolver = "2"
 members = ["src/core"]
 
 [workspace.dependencies]
-yew = { version = "0.21", features = ["csr"] }
+yew = { version = "0.22", features = ["csr"] }
 web-sys = { version = "0.3.108", features = [
     "HtmlSelectElement",
     "HtmlDocument",
