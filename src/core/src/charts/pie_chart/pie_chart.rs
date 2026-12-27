@@ -8,9 +8,7 @@ use yew::prelude::*;
 
 use crate::utils::number_format::format_int_with_commas;
 
-// ============================================================================
 // Config
-// ============================================================================
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PieChartConfig {
@@ -29,9 +27,7 @@ impl Default for PieChartConfig {
     }
 }
 
-// ============================================================================
 // Data
-// ============================================================================
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DataPoint {
@@ -50,9 +46,7 @@ impl DataPoint {
     }
 }
 
-// ============================================================================
 // Props
-// ============================================================================
 
 #[derive(Clone, Properties, PartialEq, Debug, Eq)]
 pub struct PieChartProps {
@@ -61,9 +55,7 @@ pub struct PieChartProps {
     pub config: PieChartConfig,
 }
 
-// ============================================================================
 // Layout (pure, testable)
-// ============================================================================
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct SlicePos {
@@ -160,9 +152,7 @@ fn tooltip_left(x: f64, tooltip_width: f64, canvas_width: f64, gap: f64) -> f64 
     }
 }
 
-// ============================================================================
 // Drawing
-// ============================================================================
 
 fn get_context(canvas: &HtmlCanvasElement) -> Option<CanvasRenderingContext2d> {
     canvas
@@ -208,9 +198,7 @@ pub fn draw_pie_chart(
     layout.slices
 }
 
-// ============================================================================
 // Component
-// ============================================================================
 
 #[function_component]
 pub fn PieChart(props: &PieChartProps) -> Html {
@@ -396,9 +384,7 @@ pub fn PieChart(props: &PieChartProps) -> Html {
     }
 }
 
-// ============================================================================
 // Tests
-// ============================================================================
 
 #[cfg(test)]
 mod tests {

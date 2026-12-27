@@ -8,9 +8,7 @@ use yew::prelude::*;
 
 use crate::utils::number_format::{format_int_with_commas, format_short_number, nice_ceiling};
 
-// ============================================================================
 // Config
-// ============================================================================
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LineCurveChartConfig {
@@ -51,9 +49,7 @@ impl Default for LineCurveChartConfig {
     }
 }
 
-// ============================================================================
 // Data
-// ============================================================================
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DataPoint {
@@ -81,9 +77,7 @@ impl Series {
     }
 }
 
-// ============================================================================
 // Props
-// ============================================================================
 
 #[derive(Clone, PartialEq, Eq, Properties)]
 pub struct LineCurveChartProps {
@@ -94,9 +88,7 @@ pub struct LineCurveChartProps {
     pub config: LineCurveChartConfig,
 }
 
-// ============================================================================
 // Layout (pure, testable)
-// ============================================================================
 
 #[derive(Clone, Debug, PartialEq)]
 struct PointPos {
@@ -200,9 +192,7 @@ fn compute_multiline_layout(
     })
 }
 
-// ============================================================================
 // Drawing
-// ============================================================================
 
 fn get_context(canvas: &HtmlCanvasElement) -> Option<CanvasRenderingContext2d> {
     canvas
@@ -410,9 +400,7 @@ fn tooltip_left(x: f64, tooltip_width: f64, canvas_width: f64, gap: f64) -> f64 
     }
 }
 
-// ============================================================================
 // Component
-// ============================================================================
 
 #[function_component]
 pub fn LineCurveChart(props: &LineCurveChartProps) -> Html {
@@ -654,9 +642,7 @@ pub fn LineCurveChart(props: &LineCurveChartProps) -> Html {
     }
 }
 
-// ============================================================================
 // Tests
-// ============================================================================
 
 #[cfg(test)]
 mod tests {
@@ -755,11 +741,29 @@ mod tests {
     fn layout_grid_lines_span_the_sweep() {
         let data = sample_data();
         let layout = compute_multiline_layout(800.0, 600.0, &data, &sample_x()).unwrap();
+
         // 5 steps + baseline = 6 lines
         assert_eq!(layout.grid_lines.len(), 6);
-        // Bottom line sits at height - axis_padding
-        let bottom = layout.grid_lines.last().unwrap();
-        assert!((bottom.y - (600.0 - layout.axis_padding)).abs() < 1e-9);
+
+        // Grid is generated bottom-up:
+        //   index 0 = baseline at height - axis_padding
+        //   index 5 = top line at axis_padding
+        let bottom = layout.grid_lines.first().unwrap();
+        assert!(
+            (bottom.y - (600.0 - layout.axis_padding)).abs() < 1e-9,
+            "bottom line should sit at height - axis_padding; got {}",
+            bottom.y,
+        );
+        let top = layout.grid_lines.last().unwrap();
+        assert!(
+            (top.y - layout.axis_padding).abs() < 1e-9,
+            "top line should sit at axis_padding; got {}",
+            top.y,
+        );
+
+        // Sanity: values increase bottom-to-top, matching the visual orientation.
+        assert_eq!(bottom.value, 0.0);
+        assert!(top.value > bottom.value);
     }
 
     // ---------- find_hovered_points ----------
