@@ -156,10 +156,12 @@ jobs:
         run: wasm-pack test --firefox --headless
 
   publish:
-    needs: [tests, check_source_code_changes]
+    needs: [tests, check_source_code_changes, next_version]
     if: |
       always() &&
-      (needs.tests.result != 'failure' && needs.check_source_code_changes.outputs.should_publish == 'true')
+      needs.tests.result != 'failure' &&
+      needs.check_source_code_changes.outputs.should_publish == 'true' &&
+      needs.next_version.outputs.bumped == 'true'
     runs-on: blacksmith-4vcpu-ubuntu-2404
 
     steps:
