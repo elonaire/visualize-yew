@@ -1,6 +1,6 @@
 //! # Visualize Yew
 //!
-//! `Visualize Yew` is a simple crate to help you visualize your data in the browser using Yew. It is a wrapper around the yew crate that provides a simple API to create charts.
+//! `Visualize Yew` is a simple crate to help you visualize your data in the browser using Yew. It is a wrapper around the yew crate that provides a simple API to render charts.
 //!
 //! ## Features
 //!
@@ -8,6 +8,10 @@
 //! - `PieChart` — Renders a pie chart.
 //! - `LineCurveChart` — Renders a line chart with optional curve smoothing.
 //! - `DoughnutChart` — Renders a doughnut chart similar to a pie chart but with a hole in the center.
+//! - `GaugeChart` — Renders a gauge chart.
+//! - `PolarAreaChart` — Renders a polar area chart.
+//! - `RadarChart` — Renders a radar chart.
+//! - `CandlestickChart` — Renders a candlestick chart.
 //!
 //! Enable the desired chart(s) in your `Cargo.toml`:
 //!
