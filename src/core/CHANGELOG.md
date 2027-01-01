@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.23.3](https://github.com/rust-yew/visualize-yew/compare/v0.23.1...v0.23.3) - 2027-01-01
+
+### Added
+
+- automate semver
+
+### Other
+
+- release v0.23.2 [skip ci]
+
 ## [0.23.2](https://github.com/rust-yew/visualize-yew/compare/v0.23.1...v0.23.2) - 2027-01-01
 
 ### Added
