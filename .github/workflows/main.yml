@@ -93,6 +93,7 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
   check_source_code_changes:
+    needs: [next_version]
     runs-on: blacksmith-4vcpu-ubuntu-2404
     outputs:
       should_publish: ${{ steps.confirm_changes.outputs.SHOULD_PUBLISH }}
