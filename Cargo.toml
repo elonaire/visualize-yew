@@ -3,7 +3,7 @@ resolver = "3"
 members = ["src/core"]
 
 [workspace.package]
-version = "0.23.3"
+version = "0.23.4"
 edition = "2024"
 authors = ["Elon Aseneka Idiong'o"]
 license = "MIT OR Apache-2.0"
