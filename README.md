@@ -11,6 +11,9 @@ This is a simple crate to help you visualize your data in the browser using Yew.
 - [x] LineChart
 - [x] BarChart
 - [x] DoughnutChart
+- [x] Polar Area Chart
+- [x] Radar Chart
+- [x] Gauge Chart
 
 ## Live Examples
 [Live Example](https://rust-yew.github.io/visualize-yew/)
@@ -19,10 +22,10 @@ This is a simple crate to help you visualize your data in the browser using Yew.
 - [x] Area Chart
 - [x] Customizable tooltip for all charts
 - [ ] Toggleable legend for all charts
-- [ ] Polar Area Chart
-- [ ] Radar Chart
+- [x] Polar Area Chart
+- [x] Radar Chart
 - [ ] Scatter Chart
-- [ ] Gauge Chart
+- [x] Gauge Chart
 
 This crate is built using the [Yew](https://yew.rs/docs/getting-started/introduction) framework and uses HTML5 canvas to render the charts.
 
